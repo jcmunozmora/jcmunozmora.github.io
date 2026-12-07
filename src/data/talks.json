@@ -2,6 +2,26 @@
   "generated": "scripts/sync-talks.mjs — do not edit; edit slides.yml in the slides repo",
   "talks": [
     {
+      "slug": "2026-12_taller-sroi-mfs",
+      "title": "Del flujo de valor al retorno social",
+      "date": "2026-12-02",
+      "kind": "clase",
+      "event": "Maestría en Finanzas Sostenibles · Universidad EAFIT",
+      "lang": "es",
+      "href": "/slides/decks/2026-12_taller-sroi-mfs/slides.pdf",
+      "format": "pdf",
+      "note": "Taller de refuerzo en dos sesiones (2 y 3 de diciembre). Un caso práctico de SROI, de la teoría del cambio a la decisión de inversión.",
+      "tags": [
+        "SROI",
+        "evaluación de impacto",
+        "valoración de impacto",
+        "WELLBY",
+        "finanzas sostenibles",
+        "docencia"
+      ],
+      "featured": false
+    },
+    {
       "slug": "2026-10_hub-conexion-juvenil",
       "title": "El techo de la IA es tu criterio",
       "date": "2026-10-14",

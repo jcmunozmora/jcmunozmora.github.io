@@ -8,9 +8,11 @@ import { SITE, t, dateFmt, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tr = t(lang);
-const decks = talksData.talks.filter((d) => d.kind !== 'clase');
-const classDecks = talksData.talks.filter((d) => d.kind === 'clase');
 const latest = [...talksData.talks].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const shown = new Set(latest.map((d) => d.slug));
+const rest = talksData.talks.filter((d) => !shown.has(d.slug));
+const decks = rest.filter((d) => d.kind !== 'clase');
+const classDecks = rest.filter((d) => d.kind === 'clase');
 const latestId = lang === 'es' ? 'ultimas' : 'latest';
 const kindLabel = (k: string) => tr(`talks.kind.${k}` as 'talks.kind.charla');
 const groups = [

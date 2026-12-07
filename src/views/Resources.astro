@@ -10,6 +10,8 @@ const { lang } = Astro.props;
 const tr = t(lang);
 const decks = talksData.talks.filter((d) => d.kind !== 'clase');
 const classDecks = talksData.talks.filter((d) => d.kind === 'clase');
+const latest = [...talksData.talks].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const latestId = lang === 'es' ? 'ultimas' : 'latest';
 const kindLabel = (k: string) => tr(`talks.kind.${k}` as 'talks.kind.charla');
 const groups = [
   { kind: 'replication', title: tr('resources.replicationTitle') },
@@ -23,12 +25,37 @@ const groups = [
     <h1>{tr('talks.title')}</h1>
     <p class="lede">{tr('talks.lede')}</p>
     <nav class="jump" aria-label={tr('talks.title')}>
+      <a href={`#${latestId}`}>{tr('resources.latest')}</a>
       <a href="#talks">{tr('resources.talks')}</a>
       <a href="#classes">{tr('teaching.slides')}</a>
       <a href="#materials">{tr('resources.materials')}</a>
-      <a href={SITE.slides}>{tr('talks.hub')} ↗</a>
     </nav>
   </header>
+
+  <section id={latestId} class="section container latest">
+    <div class="latest-head">
+      <div>
+        <h2>{tr('resources.latest')}</h2>
+        <p>{tr('resources.latestLede')}</p>
+      </div>
+      <a class="hub-cta" href={SITE.slides}>
+        <span class="num">{talksData.talks.length}</span> {tr('resources.hubCount')}
+        <strong>{tr('talks.hub')} ↗</strong>
+      </a>
+    </div>
+    <div class="decks">
+      {latest.map((d) => (
+        <a class="deck" href={d.href} target="_blank" rel="noopener">
+          <span class="top">
+            <time class="num" datetime={d.date}>{dateFmt(lang, new Date(d.date), { year: 'numeric', month: 'short' })}</time>
+            <span class="tag">{kindLabel(d.kind)}{d.lang && ` · ${d.lang.toUpperCase()}`}</span>
+          </span>
+          <span class="title">{d.title}</span>
+          {d.event && <span class="event">{d.event}</span>}
+        </a>
+      ))}
+    </div>
+  </section>
 
   <section id="talks" class="section container">
     <h2>{tr('resources.talks')}</h2>
@@ -57,6 +84,7 @@ const groups = [
         </a>
       ))}
     </div>
+    <p class="see-all"><a href={SITE.slides}>{tr('resources.seeAll')} ↗</a></p>
   </section>
 
   <section id="classes" class="section container">
@@ -74,6 +102,7 @@ const groups = [
         </a>
       ))}
     </div>
+    <p class="see-all"><a href={SITE.slides}>{tr('resources.seeAll')} ↗</a></p>
   </section>
 
   <section id="materials" class="section container">
@@ -95,6 +124,15 @@ const groups = [
 </Base>
 
 <style>
+  .latest-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-bottom: 1.25rem; }
+  .latest-head h2 { margin-bottom: 0.4rem; }
+  .latest-head p { margin: 0; max-width: 42rem; }
+  .hub-cta { display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 1.3rem; border: 1px solid var(--link); border-radius: var(--radius); background: var(--card); color: var(--muted); font-size: 0.88rem; text-decoration: none; }
+  .hub-cta .num { color: var(--heading); font-size: 1.5rem; font-weight: 600; line-height: 1; }
+  .hub-cta strong { color: var(--link); font-weight: 600; font-size: 0.95rem; }
+  .hub-cta:hover { background: var(--border); }
+  .see-all { margin: 1.1rem 0 0; font-size: 0.93rem; font-weight: 500; }
+  .see-all a { text-decoration: none; }
   .jump { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; font-size: 0.93rem; }
   .jump a { text-decoration: none; font-weight: 500; }
   .lectures { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
